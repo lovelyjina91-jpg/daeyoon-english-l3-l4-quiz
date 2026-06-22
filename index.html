@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>김대윤 내신대비 변형문제 (Lesson 3 &amp; 4)</title>
+<style>
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#1f2937; --sub:#6b7280;
+    --brand:#5b6cf0; --brand2:#7c3aed; --ok:#16a34a; --no:#ef4444;
+    --line:#e5e7eb; --soft:#f1f4fa; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(160deg,#eef2f7,#e6ecf6);
+    color:var(--ink); line-height:1.6; -webkit-text-size-adjust:100%;
+    min-height:100vh;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+  .card{background:var(--card);border-radius:20px;box-shadow:0 8px 30px rgba(40,50,90,.08);padding:22px 18px;margin-top:14px}
+  h1{font-size:20px;margin:0 0 6px;font-weight:800;letter-spacing:-.3px}
+  .muted{color:var(--sub);font-size:13.5px}
+  .pill{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:12px;padding:5px 11px;border-radius:999px;margin:0 6px 6px 0}
+  .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:20px;padding:24px 20px}
+  .hero h1{color:#fff}
+  .hero .muted{color:rgba(255,255,255,.9)}
+  label{font-size:13px;font-weight:700;color:var(--sub);display:block;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:13px;font-size:16px;outline:none;transition:.15s}
+  input[type=text]:focus{border-color:var(--brand)}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;transition:.12s;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .btn:active{transform:scale(.985)}
+  .btn.secondary{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  .btn.ghost{background:var(--soft);color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px}
+  .row .btn{flex:1}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .section-tag{font-size:12px;font-weight:800;color:var(--brand2);background:#f3effe;padding:5px 10px;border-radius:999px}
+  .qno{font-size:13px;color:var(--sub);font-weight:700}
+  .bar{height:9px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px;transition:width .25s}
+  .qtext{font-size:18px;font-weight:800;margin:14px 0 4px;letter-spacing:-.2px}
+  .qsub{font-size:13.5px;color:var(--sub);margin-bottom:14px}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .opt{display:flex;align-items:center;gap:11px;border:2px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;font-size:15.5px;background:#fff;transition:.12s;text-align:left}
+  .opt:active{transform:scale(.99)}
+  .opt .key{flex:0 0 26px;height:26px;border-radius:8px;background:var(--soft);color:var(--brand);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--brand);background:#f3f5ff}
+  .opt.sel .key{background:var(--brand);color:#fff}
+  .sa-hint{font-size:12.5px;color:var(--sub);margin-top:9px}
+  .nav{display:flex;gap:10px;margin-top:18px}
+  .nav .btn{flex:1}
+  .res-score{text-align:center;padding:8px 0 4px}
+  .res-score .big{font-size:46px;font-weight:900;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+  .res-score .sub{color:var(--sub);font-size:14px}
+  .grade{font-size:15px;font-weight:800;margin-top:6px}
+  .wrongbox{border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:12px;background:#fff}
+  .wrongbox .wq{font-weight:800;font-size:15px;margin-bottom:8px}
+  .lineitem{font-size:14px;margin:5px 0;display:flex;gap:7px}
+  .lineitem .lbl{flex:0 0 auto;font-weight:800}
+  .mine{color:var(--no)}
+  .corr{color:var(--ok)}
+  .exp{font-size:13.5px;color:#374151;background:var(--soft);border-radius:11px;padding:10px 12px;margin-top:9px}
+  .allok{text-align:center;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:15px;padding:18px;color:#15803d;font-weight:800;margin-top:12px}
+  .closing{text-align:center;font-size:18px;font-weight:900;margin:22px 0 6px;color:var(--brand2)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none}
+  .legend{font-size:12px;color:var(--sub);margin-top:14px;text-align:center;line-height:1.7}
+  kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:700;color:var(--ink)}
+  .smallnote{font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card hero">
+    <div class="pill" style="background:rgba(255,255,255,.2);color:#fff">내신대비 · Lesson 3 &amp; 4</div>
+    <h1>영어 변형문제 풀이 🎯</h1>
+    <div class="muted">학교 프린트 내용을 변형문제로 풀면서 자연스럽게 암기해 봐요.<br>shampoo · robot · hurricane · hamburger · 어휘 · 문법 · Smart Spender 까지!</div>
+    <label style="color:#fff">이름</label>
+    <input type="text" id="name" value="김대윤" placeholder="이름을 입력하세요">
+    <div style="height:14px"></div>
+    <button class="btn secondary" id="startBtn" style="background:#fff">시작하기 ▶</button>
+    <div class="legend" style="color:rgba(255,255,255,.85)">
+      💡 객관식은 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 숫자키, 주관식은 <kbd>Enter</kbd>로 입력!<br>정답은 모든 문제를 푼 뒤에 공개됩니다.
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="topbar">
+      <span class="section-tag" id="sectag">SECTION</span>
+      <span class="qno" id="qno">1 / 60</span>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="qsub" id="qsub"></div>
+    <div class="opts" id="opts"></div>
+    <div id="sawrap" class="hidden">
+      <input type="text" id="sainput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 답을 입력하고 Enter">
+      <div class="sa-hint">⌨️ 답을 입력한 뒤 <kbd>Enter</kbd> 를 누르세요</div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="prevBtn" style="flex:0 0 90px">◀ 이전</button>
+      <button class="btn" id="nextBtn">다음 ▶</button>
+    </div>
+    <div class="smallnote" id="answeredCount"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="res-score">
+        <div class="muted" id="resName"></div>
+        <div class="big" id="resPct">0%</div>
+        <div class="sub" id="resScore">0 / 60 정답</div>
+        <div class="grade" id="resGrade"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:17px">📋 오답 노트 &amp; 해설</h1>
+      <div class="muted" style="margin-bottom:4px">틀린 문제만 모았어요. 해설 보고 꼭 다시 암기하기!</div>
+      <div id="wronglist"></div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:17px">📨 지나티처에게 결과 보내기</h1>
+      <div class="muted" style="margin-bottom:12px">아래 버튼을 누르면 결과가 복사돼요. 카카오톡 지나티처 채팅방에 붙여넣기(길게 눌러 붙여넣기) 하면 됩니다!</div>
+      <button class="btn" id="copyBtn">📋 결과 메시지 복사하기</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" id="retryBtn">🔄 다시 풀기</button>
+    </div>
+
+    <div class="closing">수고했습니당 ~~~ ㅎㅎㅎ</div>
+  </div>
+
+</div>
+<div class="toast" id="toast">복사되었습니다!</div>
+
+<script>
+/* =========================================================
+   문제 데이터 (원본 — 불변). 객관식 보기는 매 시도 셔플됨.
+   type:'mc' -> options/answer(index)/explain
+   type:'sa' -> accept(배열, 정규화 비교)/display(대표정답)/explain
+   ========================================================= */
+var QUESTIONS = [
+ // ===== Lesson 3 · Shampoo =====
+ {s:"L3 · Shampoo", type:"mc",
+  q:"shampoo라는 단어는 어느 언어에서 유래했나요?",
+  options:["힌디어(Hindi)","스페인어(Spanish)","체코어(Czech)","독일어(German)"], answer:0,
+  explain:"shampoo는 힌디어 'champo'에서 유래했어요. (스페인어→hurricane, 체코어→robot, 독일어→hamburger)"},
+ {s:"L3 · Shampoo", type:"sa",
+  q:"shampoo의 어원이 된 힌디어 단어를 영어로 쓰세요.",
+  accept:["champo"], display:"champo",
+  explain:"shampoo는 힌디어 'champo'에서 왔고, 이 단어는 'to press(누르다)'라는 뜻이에요."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"힌디어 champo의 원래 뜻은 무엇인가요?",
+  options:["to press (누르다)","to wash (씻다)","to cut (자르다)","to dry (말리다)"], answer:0,
+  explain:"champo는 'to press(누르다)'라는 뜻이었어요. 그래서 인도에서는 '머리 마사지'를 뜻하는 말로 쓰였답니다."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"인도에서 shampoo라는 단어는 원래 무엇에 쓰였나요?",
+  options:["머리 마사지(head massage)","세차","빨래","요리"], answer:0,
+  explain:"인도에서 shampoo(champo)는 'a head massage(머리 마사지)'를 가리키는 말로 사용되었어요."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"shampoo가 영어에 처음 들어온 시기는 언제쯤인가요?",
+  options:["1762년경","1517년","1608년","1920년"], answer:0,
+  explain:"shampoo는 약 1762년경(around 1762) 영어에 처음 들어왔어요. 그 뒤로 의미가 몇 번 바뀌었죠."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"19세기에 shampoo가 갖게 된 '현재의' 의미는 무엇인가요?",
+  options:["머리 감기(washing the hair)","머리 자르기","머리 마사지","비누 만들기"], answer:0,
+  explain:"19세기에 shampoo는 'washing the hair(머리 감기)'라는 현재의 의미를 갖게 되었어요."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"(내용 일치) 영국 상인들은 인도에서 머리 마사지가 포함된 목욕을 경험하고 이를 18세기에 영국에 소개했다.",
+  options:["맞다 (True)","틀리다 (False)"], answer:0,
+  explain:"맞아요. British traders가 인도에서 머리 마사지 목욕을 경험하고 18세기에 영국에 소개(introduced)했어요."},
+ {s:"L3 · Shampoo", type:"mc",
+  q:"shampoo가 '머리 감기' 뜻을 가진 직후, 또 어떤 의미로도 쓰이기 시작했나요?",
+  options:["머리 전용 특별한 비누(soap)","빗","수건","드라이기"], answer:0,
+  explain:"곧이어(shortly after) shampoo는 머리를 위한 special soap(특별한 비누)를 가리키는 말로도 쓰였어요."},
+
+ // ===== Lesson 3 · Robot =====
+ {s:"L3 · Robot", type:"sa",
+  q:"robot이라는 단어가 처음 나온 연극(희곡)의 제목을 쓰세요. (점 포함 R.U.R.)",
+  accept:["rur","r.u.r","r.u.r."], display:"R.U.R.",
+  explain:"robot은 1920년에 쓰인 연극 'R.U.R.'에서 처음 나왔어요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"R.U.R.를 쓴 체코 작가는 누구인가요?",
+  options:["Karel Čapek","Shakespeare","John Montagu","Christopher Columbus"], answer:0,
+  explain:"R.U.R.는 체코 작가 Karel Čapek(카렐 차페크)가 썼어요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"연극 R.U.R.는 몇 년도에 쓰여졌나요?",
+  options:["1920년","1762년","1517년","1608년"], answer:0,
+  explain:"R.U.R.는 1920년에 쓰여졌어요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"연극 속에서 robot은 무엇인가요?",
+  options:["인간처럼 생긴 기계(machines that look like humans)","진짜 사람","외계인","우주선"], answer:0,
+  explain:"연극 속 robot은 '인간처럼 생긴 기계'예요. 인간을 위해 일하도록 만들어졌고 공장에서 생산되죠."},
+ {s:"L3 · Robot", type:"mc",
+  q:"Karel Čapek이 원래 그 기계들을 부르려고 한 단어는? (라틴어 'work(일)'에서 따옴)",
+  options:["labori","robot","slave","factory"], answer:0,
+  explain:"Karel은 원래 라틴어 'work(일)'에서 따온 'labori'라고 부르려 했어요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"'robot'이라는 단어를 제안한 사람은 누구인가요?",
+  options:["Karel의 형제(his brother)","Karel 자신","셰익스피어","연극 배우"], answer:0,
+  explain:"robot이라는 단어는 Karel 본인이 아니라 그의 형제(brother)가 제안했어요. Karel은 그 아이디어를 마음에 들어 했죠."},
+ {s:"L3 · Robot", type:"mc",
+  q:"체코어로 robot의 뜻은 무엇인가요?",
+  options:["노예 노동자(slave workers)","기계","공장","도우미"], answer:0,
+  explain:"체코어로 robot은 'slave workers(노예 노동자)'라는 뜻이에요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"1938년에 연극 R.U.R.는 영국에서 무엇으로 만들어졌나요?",
+  options:["TV 공상과학(SF) 쇼","영화","뮤지컬","라디오 광고"], answer:0,
+  explain:"1938년 R.U.R.는 영국에서 a science fiction show on television(TV 공상과학 쇼)으로 만들어졌어요."},
+ {s:"L3 · Robot", type:"mc",
+  q:"(내용 일치) robot이라는 단어를 쓰자는 생각은 Karel Čapek 본인에게서 나왔다.",
+  options:["맞다 (True)","틀리다 (False)"], answer:1,
+  explain:"틀려요. robot이라는 단어 아이디어는 Karel 본인이 아니라 그의 '형제(brother)'에게서 나왔어요. (didn't come from Karel himself)"},
+
+ // ===== Lesson 3 · Hurricane =====
+ {s:"L3 · Hurricane", type:"sa",
+  q:"hurricane의 어원이 된 스페인어 단어를 쓰세요. (huracan)",
+  accept:["huracan","huracán"], display:"huracán",
+  explain:"hurricane은 스페인어 'huracán'에서 유래했고, 이는 마야 신의 이름에서 왔어요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"스페인어 huracán은 무엇의 이름에서 유래했나요?",
+  options:["마야의 신(a Mayan god)","그리스 신","스페인 왕","탐험가"], answer:0,
+  explain:"huracán은 마야(Mayan)의 신 이름에서 유래했어요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"마야 창조 신화에서 Huracán은 무엇의 신인가요?",
+  options:["바람·폭풍·불(wind, storm, fire)","바다와 물","태양과 달","땅과 산"], answer:0,
+  explain:"마야 신화에서 Huracán은 'wind, storm, and fire(바람, 폭풍, 불)'의 신이에요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"Huracán은 인간을 창조한 신 중 몇 명에 속하나요?",
+  options:["세 신 중 하나(one of the three gods)","혼자(유일한 신)","일곱 신 중 하나","열두 신 중 하나"], answer:0,
+  explain:"Huracán은 인간을 창조한 '세 신 중 하나(one of the three gods)'예요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"Huracán이 큰 홍수(a great flood)를 일으킨 이유는 무엇인가요?",
+  options:["최초의 인간들이 신들을 화나게 해서","비가 너무 많이 와서","바다가 넘쳐서","인간들이 부탁해서"], answer:0,
+  explain:"최초의 인간들이 신들을 화나게 했기 때문에(angered the gods) Huracán이 큰 홍수를 일으켰어요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"스페인과 마야 문명의 첫 접촉(first contact)은 몇 년에 있었나요?",
+  options:["1517년","1608년","1762년","1920년"], answer:0,
+  explain:"스페인과 마야 문명의 첫 접촉은 1517년이었어요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"스페인 탐험가들은 어디를 지나다가 hurricane을 경험하고 그 단어를 익혔나요?",
+  options:["카리브해(the Caribbean)","지중해","대서양 한가운데","태평양"], answer:0,
+  explain:"스페인 탐험가들이 카리브해(the Caribbean)를 지나다가 hurricane을 경험하고 그 지역 사람들에게서 단어를 익혔어요(picked up)."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"영어에서 hurricane의 초기 사용 중 하나는 1608년 누구의 희곡에서였나요?",
+  options:["Shakespeare(셰익스피어)","Karel Čapek","John Montagu","Columbus"], answer:0,
+  explain:"영어에서 hurricane의 초기 사용 중 하나는 1608년 셰익스피어(Shakespeare)의 희곡이었어요."},
+ {s:"L3 · Hurricane", type:"mc",
+  q:"(내용 일치) Huracán은 인간을 창조한 세 신 중 하나이다.",
+  options:["맞다 (True)","틀리다 (False)"], answer:0,
+  explain:"맞아요. Huracán은 인간을 창조한 세 신 중 하나(one of the three gods who created humans)예요."},
+
+ // ===== Lesson 3 · Hamburger =====
+ {s:"L3 · Hamburger", type:"sa",
+  q:"hamburger라는 단어가 유래한 독일 도시 이름을 영어로 쓰세요.",
+  accept:["hamburg","함부르크"], display:"Hamburg",
+  explain:"hamburger는 독일의 도시 'Hamburg(함부르크)'에서 유래했어요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"Hamburg는 독일에서 몇 번째로 큰 도시인가요?",
+  options:["두 번째(second-largest)","첫 번째","세 번째","다섯 번째"], answer:0,
+  explain:"Hamburg는 독일에서 두 번째로 큰 도시(Germany's second-largest city)예요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"독일어로 hamburger는 무슨 의미인가요?",
+  options:["함부르크에서 온 사람이나 것","구운 소고기","빵 사이의 고기","독일식 빵"], answer:0,
+  explain:"독일어로 hamburger는 'people or things from Hamburg(함부르크에서 온 사람이나 것)'를 의미해요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"햄버거가 발명된 것으로 여겨지는 곳은 어디인가요?",
+  options:["미국 텍사스의 작은 마을","독일 함부르크","영국 런던","프랑스 파리"], answer:0,
+  explain:"첫 햄버거의 기원은 분명하지 않지만, 미국 텍사스(Texas)의 작은 마을에서 발명되었다고 여겨져요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"햄버거가 발명된 것으로 추정되는 시기는 언제인가요?",
+  options:["1885년~1904년 사이","1762년","1517년","1920년"], answer:0,
+  explain:"햄버거는 1885년에서 1904년 사이(sometime between 1885 and 1904)에 발명된 것으로 여겨져요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"요리사는 빵 두 조각 사이에 무엇을 넣었나요?",
+  options:["함부르크식 스테이크(Hamburg-style steak)","치즈","채소","생선"], answer:0,
+  explain:"한 요리사가 빵 두 조각(two slices of bread) 사이에 함부르크식 스테이크를 넣었고, 사람들이 그런 음식을 hamburger라 부르기 시작했어요."},
+ {s:"L3 · Hamburger", type:"mc",
+  q:"(내용 일치) Hamburg는 독일에서 가장 큰 도시이다.",
+  options:["맞다 (True)","틀리다 (False)"], answer:1,
+  explain:"틀려요. Hamburg는 가장 큰 도시가 아니라 '두 번째로 큰(second-largest)' 도시예요."},
+
+ // ===== Lesson 3 · Vocabulary =====
+ {s:"L3 · 어휘", type:"mc",
+  q:"영영풀이 'a storm with very strong fast winds'에 해당하는 단어는?",
+  options:["hurricane","flood","shampoo","civilization"], answer:0,
+  explain:"매우 강하고 빠른 바람을 동반한 폭풍 → hurricane(허리케인)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"영영풀이 'a lot of water that covers land that is usually dry'에 해당하는 단어는?",
+  options:["flood","hurricane","soap","origin"], answer:0,
+  explain:"평소 마른 땅을 덮는 많은 물 → flood(홍수)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"영영풀이 'someone who buys and sells things'에 해당하는 단어는?",
+  options:["trader","chef","traveler","president"], answer:0,
+  explain:"물건을 사고파는 사람 → trader(상인)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"영영풀이 'a society that is well organized and developed'에 해당하는 단어는?",
+  options:["civilization","century","origin","factory"], answer:0,
+  explain:"잘 조직되고 발전된 사회 → civilization(문명)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"영영풀이 'to push something with your finger'에 해당하는 단어는?",
+  options:["press","pick up","pass through","produce"], answer:0,
+  explain:"손가락으로 무언가를 누르다 → press(누르다)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"'originate from'의 뜻은?",
+  options:["~에서 유래하다","~을 통과하다","~을 발명하다","~을 제안하다"], answer:0,
+  explain:"originate from = ~에서 유래하다/비롯되다."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"'keep in touch'의 뜻은?",
+  options:["연락하고 지내다","조심하다","곤경에 처하다","놀리다"], answer:0,
+  explain:"keep in touch = 연락하고 지내다."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"'be in hot water'의 뜻은?",
+  options:["곤경에 처하다","목욕하다","화가 나다","바쁘다"], answer:0,
+  explain:"be in hot water = 곤경에 처하다 (직역하면 '뜨거운 물 속에' 이지만 관용표현이에요)."},
+ {s:"L3 · 어휘", type:"mc",
+  q:"'pull one's leg'의 뜻은?",
+  options:["놀리다, 농담하다","다리를 잡아당기다","돕다","넘어뜨리다"], answer:0,
+  explain:"pull one's leg = (~을) 놀리다, 농담하다."},
+ {s:"L3 · 어휘", type:"sa",
+  q:"'비누'를 뜻하는 영어 단어를 쓰세요.",
+  accept:["soap"], display:"soap",
+  explain:"비누 = soap."},
+ {s:"L3 · 어휘", type:"sa",
+  q:"'발명하다'를 뜻하는 영어 단어를 쓰세요.",
+  accept:["invent"], display:"invent",
+  explain:"발명하다 = invent. (명사 invention=발명)"},
+ {s:"L3 · 어휘", type:"mc",
+  q:"'pick up'의 뜻으로 본문에 쓰인 것은?",
+  options:["(정보·말 등을) 익히다, 알게 되다","집어 들기만 하다","전화를 끊다","포기하다"], answer:0,
+  explain:"본문에서 pick up the word = (단어를) 익히다, 알게 되다 의 뜻으로 쓰였어요."},
+
+ // ===== Lesson 3 · Grammar =====
+ {s:"L3 · 문법", type:"mc",
+  q:"The word shampoo comes from the Hindi word champo, ___ means \"to press.\" 빈칸에 알맞은 관계대명사는?",
+  options:["which","who","what","whose"], answer:0,
+  explain:"앞의 사물(the Hindi word champo)을 설명하므로 주격 관계대명사 'which'를 써요."},
+ {s:"L3 · 문법", type:"mc",
+  q:"위 문장에서 관계대명사 which가 가리키는(수식하는) 것은?",
+  options:["사물 (the Hindi word champo)","사람","장소","시간"], answer:0,
+  explain:"which는 사물을 가리키는 관계대명사예요. 여기서는 'the Hindi word champo'를 수식해요."},
+ {s:"L3 · 문법", type:"mc",
+  q:"\"___ is interesting that the idea didn't come from Karel.\" 빈칸에 알맞은 가주어는?",
+  options:["It","That","This","There"], answer:0,
+  explain:"긴 that절이 진주어일 때 문장 앞에는 가주어 'It'을 써요. (It ~ that 가주어·진주어 구문)"},
+ {s:"L3 · 문법", type:"mc",
+  q:"'one of the + 복수명사'가 주어일 때 동사는 어떻게 쓰나요?",
+  options:["단수 동사 (is/was)","복수 동사 (are/were)","항상 생략","과거형만"], answer:0,
+  explain:"'one of the + 복수명사'는 핵심이 'one'이므로 단수 취급해서 단수 동사를 써요."},
+ {s:"L3 · 문법", type:"mc",
+  q:"\"One of her brothers ___ a doctor.\" 빈칸에 알맞은 것은?",
+  options:["is","are","were","have"], answer:0,
+  explain:"one of the + 복수명사(brothers)는 단수 취급 → is 가 맞아요."},
+ {s:"L3 · 문법", type:"mc",
+  q:"\"We call him Uncle Bob.\"에서 'Uncle Bob'의 문장 성분은?",
+  options:["목적격 보어","주어","목적어","부사"], answer:0,
+  explain:"call A B(A를 B라고 부르다) 구문에서 A(him)는 목적어, B(Uncle Bob)는 목적격 보어예요. (5형식)"},
+ {s:"L3 · 문법", type:"mc",
+  q:"\"It is believed that the hamburger was invented in Texas.\" 에서 'It is believed that ~'의 의미는?",
+  options:["~라고 여겨진다/믿어진다","~을 믿어야 한다","~을 믿지 않는다","~라고 말했다"], answer:0,
+  explain:"It is believed that ~ = ~라고 여겨진다/믿어진다 (사람들이 일반적으로 그렇게 믿는다는 뜻)."},
+
+ // ===== Lesson 4 · Sandwich / Reading =====
+ {s:"L4 · 본문", type:"mc",
+  q:"sandwich라는 단어는 누구에게서 유래했나요?",
+  options:["John Montagu (샌드위치 백작 4세)","Karel Čapek","Shakespeare","함부르크 시장"], answer:0,
+  explain:"sandwich는 영국 귀족이자 샌드위치 백작 4세인 John Montagu에게서 유래했어요."},
+ {s:"L4 · 본문", type:"mc",
+  q:"샌드위치 백작이 빵 사이에 고기를 넣어 먹은 이유는?",
+  options:["게임을 하면서 손에 기름 안 묻히고 먹으려고","시간이 없어서","요리를 못해서","빵을 좋아해서"], answer:0,
+  explain:"카드 게임을 너무 좋아해서, 게임을 하면서도 손가락에 기름을 묻히지 않고 먹으려고 빵 사이에 고기를 넣어 먹었어요."},
+ {s:"L4 · 본문", type:"mc",
+  q:"'Be a Smart Spender'의 화자(나)가 말한 자신의 돈 문제는 무엇인가요?",
+  options:["즉석에서(on the spot) 물건을 사 버린다","돈을 전혀 안 쓴다","용돈을 못 받는다","저축을 너무 많이 한다"], answer:0,
+  explain:"화자는 'I buy things on the spot(즉석에서 물건을 사 버린다)'는 것을 자신의 돈 문제로 꼽았어요."},
+ {s:"L4 · 본문", type:"mc",
+  q:"화자는 나쁜 소비 습관을 고치기 위해 어떤 계획을 세웠나요?",
+  options:["쇼핑 목록을 만들고, 목록에 없으면 일주일 기다리기","용돈을 다 쓰기","쇼핑을 아예 안 하기","친구에게 돈 빌리기"], answer:0,
+  explain:"화자는 외출 전 쇼핑 목록(shopping list)을 만들고, 목록에 없는 물건은 일주일 기다린 뒤 사기로 했어요."},
+
+ // ===== Lesson 4 · Vocabulary =====
+ {s:"L4 · 어휘", type:"mc",
+  q:"'budget'의 뜻은?",
+  options:["예산","결과","노력","대다수"], answer:0,
+  explain:"budget = 예산. (We traveled on a tight budget. 빠듯한 예산으로 여행했다.)"},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'manage your money wisely'에서 manage의 뜻은?",
+  options:["관리하다","낭비하다","빌리다","기부하다"], answer:0,
+  explain:"manage = 관리하다. (돈을 현명하게 관리하다)"},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'allowance'의 뜻은?",
+  options:["용돈","예산","환불","영수증"], answer:0,
+  explain:"allowance = 용돈."},
+ {s:"L4 · 어휘", type:"mc",
+  q:"환불(refund)을 받으려면 무엇이 꼭 필요한가요?",
+  options:["receipt (영수증)","budget (예산)","charity (자선단체)","allowance (용돈)"], answer:0,
+  explain:"환불을 받으려면 receipt(영수증)가 필요해요. (You have to have a receipt to get a refund.)"},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'on sale'의 뜻은?",
+  options:["할인 중","품절","즉석에서","비싼"], answer:0,
+  explain:"on sale = 할인 중. (This T-shirt is on sale now. = 이 티셔츠는 지금 할인 중이에요.)"},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'on the spot'의 뜻은?",
+  options:["즉석에서, 즉시","할인 중","예산에 맞춰","천천히"], answer:0,
+  explain:"on the spot = 즉석에서, 그 자리에서 바로."},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'have difficulty -ing'의 뜻은?",
+  options:["~하는 데 어려움을 겪다","~하기 쉽다","~하기 싫다","~할 시간이 없다"], answer:0,
+  explain:"have difficulty (in) -ing = ~하는 데 어려움을 겪다."},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'charity'의 뜻은?",
+  options:["자선단체","은행","가게","학교"], answer:0,
+  explain:"charity = 자선단체. (donate money to a charity = 자선단체에 돈을 기부하다)"},
+ {s:"L4 · 어휘", type:"mc",
+  q:"'the majority of students'의 뜻은?",
+  options:["대다수의 학생","소수의 학생","모든 학생","일부 교사"], answer:0,
+  explain:"majority = 대다수. the majority of students = 대다수의 학생."},
+
+ // ===== Lesson 4 · Grammar =====
+ {s:"L4 · 문법", type:"mc",
+  q:"현재완료진행형의 형태로 올바른 것은?",
+  options:["have/has been + V-ing","have/has + p.p.","be + V-ing","will + V"], answer:0,
+  explain:"현재완료진행형 = have/has been + V-ing (과거에 시작해 지금까지 계속 진행 중인 동작을 강조)."},
+ {s:"L4 · 문법", type:"mc",
+  q:"\"나는 두 시간째 기다리는 중이다.\" 를 현재완료진행형으로? I ___ for two hours.",
+  options:["have been waiting","waited","am waiting","will wait"], answer:0,
+  explain:"두 시간 전부터 지금까지 계속 기다리는 중 → have been waiting (현재완료진행형)."},
+ {s:"L4 · 문법", type:"mc",
+  q:"\"I have been to Incheon once.\"는 현재완료의 어떤 용법인가요?",
+  options:["경험","계속","완료","결과"], answer:0,
+  explain:"'한 번 가 본 적 있다(once)'는 경험 용법이에요. have been to ~ = ~에 가 본 적 있다."},
+ {s:"L4 · 문법", type:"mc",
+  q:"'how to V'의 의미는?",
+  options:["어떻게 V할지","무엇을 V할지","어디서 V할지","언제 V할지"], answer:0,
+  explain:"how to V = 어떻게 V할지. (what to V=무엇을, where to V=어디서, when to V=언제)"},
+ {s:"L4 · 문법", type:"mc",
+  q:"\"I can't decide ___ to choose.\" (어느 것을 고를지) 빈칸에 알맞은 것은?",
+  options:["which","how","what","where"], answer:0,
+  explain:"'어느 것을 고를지' → which to choose. which to V = 어느 것을 V할지."},
+ {s:"L4 · 문법", type:"mc",
+  q:"\"I don't know what to do next.\"에서 'what to do'의 의미는?",
+  options:["무엇을 할지","어떻게 할지","언제 할지","왜 하는지"], answer:0,
+  explain:"what to do = 무엇을 할지. (의문사 + to부정사)"}
+];
+
+/* ================= 상태 ================= */
+var RUNTIME=[];        // 셔플·정규화된 실행용 배열
+var cur=0;
+var studentName="";
+var advanceTimer=null;
+
+/* ===== 유틸 ===== */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function norm(s){return (s||"").toString().toLowerCase().replace(/\s+/g,"").replace(/[.\-_'"]/g,"");}
+function el(id){return document.getElementById(id);}
+
+/* ===== 런타임 생성: 객관식 보기 셔플 + answer 인덱스 갱신 ===== */
+function buildRuntime(){
+  RUNTIME = QUESTIONS.map(function(q){
+    var r={s:q.s,type:q.type,q:q.q,explain:q.explain,picked:null,answered:false};
+    if(q.type==="mc"){
+      var pairs=q.options.map(function(o,i){return {o:o,correct:i===q.answer};});
+      shuffle(pairs);
+      r.options=pairs.map(function(p){return p.o;});
+      r.answer=pairs.findIndex(function(p){return p.correct;});
+      r.correctText=q.options[q.answer];
+    }else{
+      r.accept=q.accept;
+      r.display=q.display;
+      r.correctText=q.display;
+    }
+    return r;
+  });
+}
+
+/* ===== 시작 ===== */
+function startQuiz(){
+  studentName=(el("name").value||"").trim()||"학생";
+  buildRuntime();
+  cur=0;
+  el("start").classList.add("hidden");
+  el("result").classList.add("hidden");
+  el("quiz").classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+/* ===== 문제 렌더 ===== */
+function renderQuestion(){
+  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}
+  var q=RUNTIME[cur];
+  el("sectag").textContent=q.s;
+  el("qno").textContent=(cur+1)+" / "+RUNTIME.length;
+  el("barfill").style.width=Math.round((cur)/RUNTIME.length*100)+"%";
+  el("qtext").textContent=(cur+1)+". "+q.q;
+
+  var opts=el("opts"), sawrap=el("sawrap"), sainput=el("sainput");
+  if(q.type==="mc"){
+    sawrap.classList.add("hidden");
+    opts.classList.remove("hidden");
+    el("qsub").textContent="번호키 또는 클릭으로 선택하세요";
+    opts.innerHTML="";
+    q.options.forEach(function(o,i){
+      var d=document.createElement("button");
+      d.className="opt"+(q.picked===i?" sel":"");
+      d.innerHTML='<span class="key">'+(i+1)+'</span><span>'+escapeHtml(o)+'</span>';
+      d.onclick=function(){selectMc(i);};
+      opts.appendChild(d);
+    });
+  }else{
+    opts.classList.add("hidden");
+    opts.innerHTML="";
+    sawrap.classList.remove("hidden");
+    el("qsub").textContent="영어 단어/표현을 입력하세요";
+    sainput.value=(q.picked!=null?q.picked:"");
+    setTimeout(function(){sainput.focus();},60);
+  }
+  // nav
+  el("prevBtn").disabled=(cur===0);
+  el("nextBtn").textContent=(cur===RUNTIME.length-1)?"제출하기 ✅":"다음 ▶";
+  updateAnsweredCount();
+}
+
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ===== 객관식 선택: 하이라이트 후 0.2초 자동 넘김 ===== */
+function selectMc(i){
+  var q=RUNTIME[cur];
+  q.picked=i; q.answered=true;
+  var children=el("opts").children;
+  for(var k=0;k<children.length;k++){children[k].className="opt"+(k===i?" sel":"");}
+  updateAnsweredCount();
+  if(advanceTimer)clearTimeout(advanceTimer);
+  advanceTimer=setTimeout(goNext,200);
+}
+
+/* ===== 주관식 저장 ===== */
+function saveSa(){
+  var q=RUNTIME[cur];
+  if(q.type!=="sa")return;
+  var v=el("sainput").value.trim();
+  q.picked=v;
+  q.answered=(v.length>0);
+}
+
+function updateAnsweredCount(){
+  var n=RUNTIME.filter(function(q){return q.answered;}).length;
+  el("answeredCount").textContent="푼 문제: "+n+" / "+RUNTIME.length;
+}
+
+/* ===== 이동 ===== */
+function goNext(){
+  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}
+  if(RUNTIME[cur].type==="sa")saveSa();
+  if(cur<RUNTIME.length-1){cur++;renderQuestion();window.scrollTo(0,0);}
+  else{finishQuiz();}
+}
+function goPrev(){
+  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}
+  if(RUNTIME[cur].type==="sa")saveSa();
+  if(cur>0){cur--;renderQuestion();window.scrollTo(0,0);}
+}
+
+/* ===== 채점 ===== */
+function isCorrect(q){
+  if(q.type==="mc")return q.picked===q.answer;
+  if(q.picked==null)return false;
+  var v=norm(q.picked);
+  return q.accept.some(function(a){return norm(a)===v;});
+}
+
+/* ===== 제출 → 결과 ===== */
+function finishQuiz(){
+  // 미응답 주관식 확인 경고
+  var unanswered=RUNTIME.filter(function(q){return !q.answered;}).length;
+  if(unanswered>0){
+    if(!confirm("아직 풀지 않은 문제가 "+unanswered+"개 있어요. 그래도 제출할까요?")) {
+      // 첫 미응답으로 이동
+      for(var i=0;i<RUNTIME.length;i++){if(!RUNTIME[i].answered){cur=i;renderQuestion();window.scrollTo(0,0);return;}}
+      return;
+    }
+  }
+  var correct=0;
+  RUNTIME.forEach(function(q){if(isCorrect(q))correct++;});
+  var total=RUNTIME.length;
+  var pct=Math.round(correct/total*100);
+
+  el("quiz").classList.add("hidden");
+  el("result").classList.remove("hidden");
+  el("resName").textContent=studentName+" 님의 결과";
+  el("resPct").textContent=pct+"%";
+  el("resScore").textContent=correct+" / "+total+" 정답";
+  var grade = pct>=90?"🏆 완벽해요! 거의 다 외웠네요!":
+              pct>=75?"👍 잘했어요! 틀린 것만 다시 보면 끝!":
+              pct>=50?"💪 좋아요! 오답 해설 꼭 복습하기!":
+                      "📚 괜찮아요! 해설 보면서 한 번 더 암기해요!";
+  el("resGrade").textContent=grade;
+
+  // 오답 목록
+  var box=el("wronglist"); box.innerHTML="";
+  var wrongs=RUNTIME.filter(function(q){return !isCorrect(q);});
+  if(wrongs.length===0){
+    box.innerHTML='<div class="allok">🎉 전부 정답이에요! 완벽합니다!</div>';
+  }else{
+    RUNTIME.forEach(function(q,idx){
+      if(isCorrect(q))return;
+      var mine = q.type==="mc" ? (q.picked!=null?q.options[q.picked]:"(선택 안 함)")
+                               : (q.picked&&q.picked.length?q.picked:"(입력 안 함)");
+      var div=document.createElement("div");
+      div.className="wrongbox";
+      div.innerHTML=
+        '<div class="wq">'+(idx+1)+'. '+escapeHtml(q.q)+'</div>'+
+        '<div class="lineitem mine"><span class="lbl">내 답:</span><span>'+escapeHtml(mine)+'</span></div>'+
+        '<div class="lineitem corr"><span class="lbl">정답:</span><span>'+escapeHtml(q.correctText)+'</span></div>'+
+        '<div class="exp">💡 '+escapeHtml(q.explain)+'</div>';
+      box.appendChild(div);
+    });
+  }
+  el("barfill").style.width="100%";
+  window.scrollTo(0,0);
+}
+
+/* ===== 카톡 복사 메시지 ===== */
+function buildCopyText(){
+  var correct=0; RUNTIME.forEach(function(q){if(isCorrect(q))correct++;});
+  var total=RUNTIME.length, pct=Math.round(correct/total*100);
+  var d=new Date();
+  var date=d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate();
+  var t="[지나티처님께] 내신대비 변형문제 결과\n";
+  t+="━━━━━━━━━━━━━━\n";
+  t+="👩‍🎓 이름: "+studentName+"\n";
+  t+="📘 범위: Lesson 3 & 4 (변형문제)\n";
+  t+="📅 날짜: "+date+"\n";
+  t+="✅ 점수: "+correct+"/"+total+" ("+pct+"%)\n";
+  t+="━━━━━━━━━━━━━━\n";
+  var wrongs=RUNTIME.filter(function(q){return !isCorrect(q);});
+  if(wrongs.length===0){
+    t+="🎉 오답 없음! 전부 맞혔어요!\n";
+  }else{
+    t+="❌ 틀린 문제 ("+wrongs.length+"개)\n\n";
+    var n=1;
+    RUNTIME.forEach(function(q){
+      if(isCorrect(q))return;
+      var mine = q.type==="mc" ? (q.picked!=null?q.options[q.picked]:"(선택 안 함)")
+                               : (q.picked&&q.picked.length?q.picked:"(입력 안 함)");
+      t+=n+". "+q.q+"\n";
+      t+="   ▷ 내 답: "+mine+"\n";
+      t+="   ▷ 정답: "+q.correctText+"\n";
+      t+="   ▷ 해설: "+q.explain+"\n\n";
+      n++;
+    });
+  }
+  t+="━━━━━━━━━━━━━━\n";
+  t+="수고했습니당 ~~~ ㅎㅎㅎ";
+  return t;
+}
+
+function copyResult(){
+  var text=buildCopyText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(showToast,function(){fallbackCopy(text);});
+  }else{fallbackCopy(text);}
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.top="-1000px";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{document.execCommand("copy");showToast();}catch(e){alert("복사가 안 되면 길게 눌러 직접 복사해 주세요:\n\n"+text);}
+  document.body.removeChild(ta);
+}
+function showToast(){
+  var t=el("toast"); t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},1800);
+}
+
+/* ===== 이벤트 ===== */
+el("startBtn").onclick=startQuiz;
+el("nextBtn").onclick=goNext;
+el("prevBtn").onclick=goPrev;
+el("copyBtn").onclick=copyResult;
+el("retryBtn").onclick=function(){
+  el("result").classList.add("hidden");
+  el("start").classList.remove("hidden");
+  window.scrollTo(0,0);
+};
+
+/* 키보드: 숫자키=객관식, Enter=주관식 제출/다음, 시작화면 Enter=시작 */
+document.addEventListener("keydown",function(e){
+  if(!el("start").classList.contains("hidden")){
+    if(e.key==="Enter"){e.preventDefault();startQuiz();}
+    return;
+  }
+  if(el("quiz").classList.contains("hidden"))return;
+  var q=RUNTIME[cur];
+  if(q.type==="mc"){
+    if(/^[1-9]$/.test(e.key)){
+      var i=parseInt(e.key,10)-1;
+      if(i<q.options.length){e.preventDefault();selectMc(i);}
+    }else if(e.key==="Enter"){e.preventDefault();goNext();}
+  }else{
+    if(e.key==="Enter"){e.preventDefault();saveSa();goNext();}
+  }
+});
+</script>
+</body>
+</html>
